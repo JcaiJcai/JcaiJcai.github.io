@@ -57,19 +57,18 @@
     };
   }
 
-  function renderPub(p, i) {
+  function renderPub(p) {
     var title = p.url
-      ? '<a href="' + esc(p.url) + '" target="_blank">' + esc(p.title) + "</a>"
+      ? '<a href="' + esc(p.url) + '">' + esc(p.title) + "</a>"
       : esc(p.title);
     var authors = esc(p.authors).replace(/\b(Jie Cai|J\.? ?Cai)\b/, "<strong>$1</strong>");
     var venue = esc(p.venue) + (p.note ? " (" + esc(p.note) + ")" : "");
     var links = p.links.map(function (l) {
-      return '[<a href="' + esc(l.url) + '" target="_blank">' + esc(l.label) + "</a>]";
+      return '[<a href="' + esc(l.url) + '">' + esc(l.label) + "</a>]";
     }).join(" ");
-    return '<div class="publication' + (i % 2 ? " alt" : "") + '">' +
-      '<div class="publication-title">' + title + "</div>" +
-      '<div class="publication-details">' + authors + "</div>" +
-      '<div class="publication-venue">' + venue + (links ? " " + links : "") + "</div></div>";
+    return '<tr><td class="date">' + (p.year ? esc(p.year) : "") + "</td><td>" + title +
+      '<div class="extra">' + authors + "</div>" +
+      '<div class="extra"><span class="venue">' + venue + "</span>" + (links ? " " + links : "") + "</div></td></tr>";
   }
 
   function renderPublications() {
@@ -88,29 +87,4 @@
   }
 
   renderPublications();
-
-  // ---------- Navigation highlighting and smooth scrolling (original template) ----------
-  var navLinks = document.querySelectorAll(".nav-link");
-  var sections = document.querySelectorAll("section");
-
-  window.addEventListener("scroll", function () {
-    var current = "";
-    sections.forEach(function (section) {
-      if (window.pageYOffset >= section.offsetTop - 200) current = section.getAttribute("id");
-    });
-    if (current === "about") current = "home";
-    navLinks.forEach(function (link) {
-      link.classList.toggle("active", link.getAttribute("href").slice(1) === current);
-    });
-  });
-
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      var target = document.getElementById(this.getAttribute("href").slice(1));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  });
 })();
