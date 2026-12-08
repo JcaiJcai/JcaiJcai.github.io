@@ -104,7 +104,7 @@
   var COLORS = ["125,107,47", "150,132,78", "176,160,112", "117,108,94"];
   var MAX = 500;           // grains in the air at once
   var BIN = 3;             // width of one column of the pile, px
-  var MAXH = 28;           // tallest the pile may get: stays inside the space under the footer
+  var MAXH = 1e9;           // tallest the pile may get: stays inside the space under the footer
   var REPOSE = 1.1;        // steepest step between columns before sand slides
   var grains = [];
   var pile = new Float32Array(0);
@@ -166,7 +166,7 @@
     }
     ctx.lineTo(w, floor); ctx.closePath();
     if (!any) return;
-    var grad = ctx.createLinearGradient(0, floor - MAXH, 0, floor);
+    var grad = ctx.createLinearGradient(0, floor - 60, 0, floor);
     grad.addColorStop(0, "rgba(150,132,78,0.30)");
     grad.addColorStop(1, "rgba(125,107,47,0.42)");
     ctx.fillStyle = grad; ctx.fill();
