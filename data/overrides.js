@@ -11,9 +11,11 @@
 window.PUB_OVERRIDES = {
   "AgentLens: Interpretable Safety Steering via Mechanistic Subspaces for Multi-Turn Coding Agent": {
     url: "https://arxiv.org/abs/2606.22673",
+    links: [{ label: "Code", url: "https://github.com/EddyLuo1232/AgentMechSuits" }],
   },
   "Domain-oriented time series inference agents for reasoning and automated analysis": {
     url: "https://openreview.net/forum?id=yhy7Vigjcf",
+    links: [{ label: "Code", url: "https://github.com/wen-ye-xwz/TS-Reasoner" }],
   },
   "A Survey on Actionable Interpretability in Large Language Models": {
     url: "https://www.ijcai.org/proceedings/2026/865",
